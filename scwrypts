@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
-export EXECUTION_DIR=$(pwd)
-export SCWRYPTS_RUNTIME_ID=$(uuidgen)
-source "$(dirname -- $(readlink -f -- "$0"))/zsh/import.driver.zsh" || return 42
+export EXECUTION_DIR="$(pwd)"
+export SCWRYPTS_RUNTIME_ID="$(uuidgen)"
+source "$(dirname -- $(readlink -f -- "${0}"))/zsh/import.driver.zsh" || return 42
 
 use scwrypts/environment
 use scwrypts/list-available
@@ -567,8 +567,7 @@ EXIT_CODE="${?}"
 [[ -f "${EXIT_CODE_FILE}" ]] && EXIT_CODE="$(cat -- "${EXIT_CODE_FILE}")"
 
 [[ "${SCWRYPTS_TEMP_PATH}" ]] && [[ -d "${SCWRYPTS_TEMP_PATH}" ]] && {
-	rm -- $(find "${SCWRYPTS_TEMP_PATH}" -mindepth 1 -maxdepth 1 -type f)
-	rmdir "${SCWRYPTS_TEMP_PATH}"
+	rm -rf -- "${SCWRYPTS_TEMP_PATH}"
 } &>/dev/null
 
 [[ -f "${EXIT_CODE_FILE}" ]] && rm "${EXIT_CODE_FILE}"

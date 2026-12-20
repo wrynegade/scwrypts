@@ -25,7 +25,7 @@ utils.io.edit() {  # edit a file in user's preferred editor
 
 utils.io.getsudo() {  # ensure a user has sudo permissions
 	echo.prompt 'checking sudo password' --stdout | head -n1 >&2
-	sudo echo hi &>/dev/null </dev/tty \
+	sudo -n true &>/dev/null \
 		&& echo.success '...authenticated!' \
 		|| echo.error 'failed :c' \
 		|| return 1

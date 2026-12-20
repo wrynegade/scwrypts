@@ -142,13 +142,18 @@ do
 		continue
 	}
 
-	[[ $(scwrypts.config.group "$__SCWRYPTS_GROUP_NAME" loaded) =~ true ]] && {
-		echo.warning "unable to load group '${__SCWRYPTS_GROUP_NAME}': duplicate name"
-		continue
-	}
-
 	scwryptsgroup="SCWRYPTS_GROUP_CONFIGURATION__${__SCWRYPTS_GROUP_NAME}"
 	scwryptsgrouproot="$(dirname -- "${__SCWRYPTS_GROUP_LOADER_REALPATH}")"
+
+	case "$(scwrypts.config.group "${__SCWRYPTS_GROUP_NAME}" loaded)" in
+		( false ) ;;  # not loaded -> proceed normally
+		( true )
+			[[ "$(scwrypts.config.group "${__SCWRYPTS_GROUP_NAME}" root)" == "${scwryptsgrouproot}" ]] \
+				|| echo.warning "unable to load unable to load group '${__SCWRYPTS_GROUP_NAME}': duplicate name"
+
+			continue
+			;;
+	esac
 
 	: \
 		&& readonly ${scwryptsgroup}__root="${scwryptsgrouproot}" \
