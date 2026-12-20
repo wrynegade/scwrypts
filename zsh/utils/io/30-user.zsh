@@ -24,11 +24,14 @@ utils.io.edit() {  # edit a file in user's preferred editor
 }
 
 utils.io.getsudo() {  # ensure a user has sudo permissions
-	echo.prompt 'checking sudo password' --stdout | head -n1 >&2
-	sudo -n true &>/dev/null \
+	sudo -n true &>/dev/null && return 0
+
+	: \
+		&& echo.prompt 'checking sudo password' --stdout | head -n1 >&2 \
+		&& sudo true &>/dev/null </dev/tty \
 		&& echo.success '...authenticated!' \
 		|| echo.error 'failed :c' \
-		|| return 1
+	;
 }
 
 
